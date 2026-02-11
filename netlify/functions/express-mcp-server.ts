@@ -8,6 +8,7 @@ import type { Context } from "@netlify/functions";
 // Create Express app
 const app = express();
 app.use(express.json());
+app.use(express.static('public'))
 
 app.post('/mcp', async (req: Request, res: Response) => {
   // In stateless mode, create a new instance of transport and server for each request
@@ -42,7 +43,11 @@ app.post('/mcp', async (req: Request, res: Response) => {
     }
   }
 });
-
+const myLogger = function (req: Request, res: Response, next:any) {
+  console.log('LOGGED')
+  next()
+}
+app.use(myLogger)
 app.get("/mcp", (req: Request, res: Response) => {
   // For the stateless server, GET requests are used to initialize
   // SSE connections which are stateful. Therefore, we don't need
@@ -53,6 +58,21 @@ app.get("/mcp", (req: Request, res: Response) => {
     error: {
       code: -32000,
       message: "Method not allowed.",
+    },
+    id: null,
+  });
+});
+
+app.get("/mcp1", (req: Request, res: Response) => {
+  // For the stateless server, GET requests are used to initialize
+  // SSE connections which are stateful. Therefore, we don't need
+  // to handle GET requests but we can signal to the client this error.
+  console.log("Received GET MCP request");
+  res.status(405).json({
+    jsonrpc: "2.0",
+    error: {
+      code: -32000,
+      message: "fuck zhao Method not allowed.",
     },
     id: null,
   });
