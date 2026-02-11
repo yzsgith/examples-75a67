@@ -7,7 +7,7 @@
 
 [[redirects]]
   force = true
-  from = "/*"
+  from = "/mcp"
   status = 200
   to = "/.netlify/functions/express-mcp-server"
 [[redirects]]
