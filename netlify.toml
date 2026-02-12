@@ -4,6 +4,8 @@
 
 [dev]
   publish = "public"
+[images]
+  remote_images = ["https://images.pexels.com/photos/30799213/.*", "https://animals.more-images.com/[bcr]at/.*"]
 
 [[redirects]]
   force = true
